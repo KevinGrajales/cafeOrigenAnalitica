@@ -5,6 +5,10 @@ const { generarVentas } = require('./generador');
 const { clientesRecurrentesSet, comprasPorCliente } =
   require("./optimizadas");
 
+const { mejorSemana } = require("./optimizadas");
+
+
+
 const {
     totalVendido,
     totalVendidoM,
@@ -14,7 +18,8 @@ const {
     ventasPorCiudadM,
     clientesRecurrentes,
     totalCiudadCadena,
-    totalCiudadUnaPasada
+    totalCiudadUnaPasada,
+    mejorSemanaBruta
 } = require('./analitica');
 
 
@@ -126,5 +131,23 @@ function verificarResultados(lote, nombre) {
 
 verificarResultados(ventas, "Datos del Día 1");
 verificarResultados(generarVentas(5000), "5.000 ventas generadas");
+
+
+// verificacion que las 2 funciones de mejor semana coincidan
+
+const resultadoBruto = mejorSemanaBruta(ventasDiarias, k);
+const resultadoOptimizado = mejorSemana(ventasDiarias, k);
+
+console.log("Septiembre - fuerza bruta:", resultadoBruto);
+console.log("Septiembre - ventana deslizante:", resultadoOptimizado);
+
+if (
+  resultadoBruto.total === resultadoOptimizado.total &&
+  resultadoBruto.diaInicio === resultadoOptimizado.diaInicio
+) {
+  console.log("Septiembre: OK");
+} else {
+  console.log("Septiembre: DIFERENTE");
+}
 
 

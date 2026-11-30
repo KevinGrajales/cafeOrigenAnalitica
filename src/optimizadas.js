@@ -1,11 +1,17 @@
 
+
+// Importacion de arreglos
+
 const catalogo = require("./catalogo")
 const ventas = require("./datos") 
 
 module.exports = {
   clientesRecurrentesSet,
-  comprasPorCliente
+  comprasPorCliente,
+  mejorSemana
 };
+
+// Funcion venta recurrente optimizada
 
 function clientesRecurrentesSet(ventas) {
   const vistos = new Set();
@@ -22,6 +28,9 @@ function clientesRecurrentesSet(ventas) {
   return [...recurrentes];
 }
 
+
+// Funcion Compra por cliente optimizada con Map
+
 function comprasPorCliente(ventas) {
   const compras = new Map();
 
@@ -35,7 +44,7 @@ function comprasPorCliente(ventas) {
   return compras;
 }
 
-
+// Funcion Combo regalo con Map
 
 function ComboRegaloMap(catalogo, valor) {
   const preciosVistos = new Map();
@@ -60,6 +69,9 @@ function ComboRegaloMap(catalogo, valor) {
 console.log("Combo de 87.000:", ComboRegaloMap(catalogo, 87000));
 console.log("Combo de 61.000:", ComboRegaloMap(catalogo, 61000));
 console.log("Combo sin solución:", ComboRegaloMap(catalogo, 50000));
+
+
+// Funcion producto estrella
 
 function productoEstrellaPorCiudad(ventas) {
   const frecuenciasPorCiudad = new Map();
@@ -107,6 +119,9 @@ function productoEstrellaPorCiudad(ventas) {
   return resultado;
 }
 
+
+// Funcion Cliente unico 
+
 function primerClienteUnico(ventas) {
   const frecuenciasClientes = new Map();
 
@@ -134,3 +149,53 @@ console.log(productoEstrellaPorCiudad(ventas));
 
 console.log("Primer cliente único:");
 console.log(primerClienteUnico(ventas));
+
+
+// Funcion Mejor Semana optimizada
+
+const ventasDiarias = [
+  320, 410, 280, 390, 510, 620, 700,
+  300, 290, 450, 480, 530, 610, 680,
+  350, 330, 420, 470, 560, 640, 710,
+  380, 360, 440, 500, 590, 650, 720,
+  400, 370
+];
+
+const k = 7;
+
+function mejorSemana(dias, k) {
+  if (k <= 0 || k > dias.length) {
+    return null;
+  }
+
+  // Calcular el total de la primera ventana
+  let totalActual = 0;
+
+  for (let i = 0; i < k; i++) {
+    totalActual += dias[i];
+  }
+
+  let mejorTotal = totalActual;
+  let diaInicio = 0;
+
+  // Deslizar la ventana: quitar el día que sale y sumar el que entra
+  for (let i = k; i < dias.length; i++) {
+    totalActual = totalActual - dias[i - k] + dias[i];
+
+    if (totalActual > mejorTotal) {
+      mejorTotal = totalActual;
+      diaInicio = i - k + 1;
+    }
+  }
+
+  return {
+    total: mejorTotal,
+    diaInicio: diaInicio + 1
+  };
+}
+
+
+
+
+
+console.log("Ventana deslizante:", mejorSemana(ventasDiarias, k));

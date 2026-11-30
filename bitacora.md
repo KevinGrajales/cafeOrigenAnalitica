@@ -449,7 +449,7 @@ FinAlgoritmo
 
 
     Para realizar la comparación, los resultados se ordenaron antes de compararlos, ya que el orden de los clientes puede variar entre las implementaciones.
-    
+
 
                         | Conjunto de datos      | ¿Los resultados coinciden?    |
                         | Datos del Día 1        |      [Sí / No]                |
@@ -479,5 +479,71 @@ FinAlgoritmo
         La versión con Map también recorre las ventas, pero mantiene un conteo de compras por cliente. Además de identificar clientes recurrentes, permite conocer cuántas compras realizó cada uno. 
 
         En conclusión, las versiones con Set y Map utilizan más memoria que la versión original, pero pueden reducir significativamente el tiempo de ejecución. Set resulta apropiado cuando solo se necesita identificar clientes recurrentes, mientras que Map es útil cuando también se necesita contar sus compras.
+
+
+
+                  ---  Reto 2 .
+
+
+
+       Complejidad de las funciones optimizadas
+
+| Función                           | Complejidad temporal | Complejidad espacial | Justificación |
+
+| `ComboRegaloMap(catalogo, valor)` | O(n) promedio | O(n) | Recorre el catálogo una vez. Usa un `Map` para consultar si ya existe el precio complementario y guardar los precios revisados. |
+| `productoEstrellaPorCiudad(ventas)` | O(n) promedio | O(n) | Cuenta las apariciones de cada producto por ciudad usando mapas y luego determina el producto más frecuente de cada ciudad. |
+| `primerClienteUnico(ventas)` | O(n) promedio | O(n) | Realiza dos recorridos: el primero cuenta las apariciones de cada cliente y el segundo encuentra al primero que aparece una sola vez. |
+
+En estas funciones, n representa la cantidad de elementos de entrada. Las operaciones de consulta y actualización de Map se consideran O(1) en promedio.
+
+ Traza de ComboRegaloMap para un valor de 87.000
+
+La función recorre el catálogo y calcula el complemento que necesita para alcanzar el valor buscado.
+
+| Paso | Producto actual | Precio | Complemento | Resultado |
+
+| 1 | Origen Nariño 250 g | 26.000 | 61.000 | No encuentra el complemento; guarda el producto. |
+| 2 | Origen Huila 500 g | 42.000 | 45.000 | No encuentra el complemento; guarda el producto. |
+| 3 | Origen Sierra 500 g | 45.000 | 42.000 | Encuentra el precio complementario del producto Huila y devuelve el par. |
+
+La combinación encontrada es Origen Huila 500 g ($42.000) y Origen Sierra 500 g ($45.000), que suman $87.000. La función termina al encontrar el primer par válido.
+
+
+********
+  Pd: Todos los ejercicios realizados el dia de hoy los hice con apoyo de IA ya que esto permite avanzar mas rapido, primero trataba de comprender lo que 
+        pedia el ejercicio y si no me quedaba claro le pedia a la IA que me explicara, luego me daba el codigo y lo implementaba.
+
+
+
+  //  30 / 11 / 2026
+
+
+   Reto 3 - Dia 3 - Semana 1
+
+   Funcionamiento del deslizamiento ventana en los 3 primeros movimientos:
+
+
+                Arreglo ventasDiarias = [ 320, 410, 280, 390, 510, 620, 700,
+        300, 290, 450, 480, 530, 610, 680, .....]
+
+
+
+        Dia 1 al 7:
+
+        [320, 410, 280, 390, 510, 620, 700]
+      Total = 3230
+
+
+        Dia 2 al 8:
+
+               [410, 280, 390, 510, 620, 700, 300]
+        Total = 3230 - 320 + 300 = 3210
+
+        Dia 3 al 9
+
+                  [280, 390, 510, 620, 700, 300, 290]
+        Total = 3210 - 410 + 290 = 3090
+
+
 
 
