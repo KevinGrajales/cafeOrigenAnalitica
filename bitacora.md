@@ -546,4 +546,58 @@ La combinación encontrada es Origen Huila 500 g ($42.000) y Origen Sierra 500 g
 
 
 
+    Tablas de traza con diferentes presupuestos:
+
+ ----- Precios del catálogo ordenados de menor a mayor
+
+| Índice | Producto                    | Precio |
+
+| 0      | Filtros de papel x100       | $18.000 |
+| 1      | Origen Nariño 250 g         | $26.000 |
+| 2      | Taza de cerámica            | $35.000 |
+| 3      | Origen Huila 500 g          | $42.000 |
+| 4      | Origen Sierra 500 g         | $45.000 |
+| 5      | Origen Huila 1 kg           | $79.000 |
+| 6      | Prensa francesa             | $95.000 |
+| 7      | Molino manual               | $120.000 |
+
+
+----- Traza de los punteros para un presupuesto de $100.000
+
+| Paso | Puntero izquierdo | Puntero derecho | Suma | Acción |
+
+| 1    | Filtros de papel x100 ($18.000) | Molino manual ($120.000) | $138.000 | Excede el presupuesto; mover el puntero derecho. |
+| 2    | Filtros de papel x100 ($18.000) | Prensa francesa ($95.000) | $113.000 | Excede el presupuesto; mover el puntero derecho. |
+| 3    | Filtros de papel x100 ($18.000) | Origen Huila 1 kg ($79.000) | $97.000 | Cabe en el presupuesto; guardar como mejor par y mover el puntero izquierdo. |
+| 4 | Origen Nariño 250 g ($26.000) | Origen Huila 1 kg ($79.000) | $105.000 | Excede el presupuesto; mover el puntero derecho. |
+| 5 | Origen Nariño 250 g ($26.000) | Origen Sierra 500 g ($45.000) | $71.000 | Cabe, pero no mejora el mejor total; mover el puntero izquierdo. |
+| 6 | Taza de cerámica ($35.000) | Origen Sierra 500 g ($45.000) | $80.000 | Cabe, pero no mejora el mejor total; mover el puntero izquierdo. |
+| 7 | Origen Huila 500 g ($42.000) | Origen Sierra 500 g ($45.000) | $87.000 | Cabe, pero no mejora el mejor total; mover el puntero izquierdo. |
+
+ Resultado: Filtros de papel x100 ($18.000) + Origen Huila 1 kg ($79.000) = 97.000. 
+
+ Es la suma más alta encontrada que no supera el presupuesto de $100.000.
+
+ Resultados de las pruebas
+
+| Presupuesto | Par encontrado | Suma | Resultado |
+
+| $100.000 | Filtros de papel x100 + Origen Huila 1 kg | $97.000 | Par válido más cercano al presupuesto. |
+| $140.000 | Origen Sierra 500 g + Prensa francesa | $140.000 | Coincide exactamente con el presupuesto. |
+| $40.000 | No se encontró un par | — | null; los dos productos más baratos suman $44.000. |
+
+ Complejidad
+
+| Parte | Complejidad temporal | Complejidad espacial | Justificación |
+|---|---|---|---|
+| Ordenar los precios | O(n log n) | O(n) | Se ordena una copia del catálogo. |
+| Recorrido con dos punteros | O(n) | O(1) adicional | En cada iteración se mueve uno de los punteros. |
+| Función completa parMasCercano | O(n log n) | O(n) | El costo dominante es ordenar la copia del catálogo. |
+
+n representa la cantidad de productos del catálogo.
+
+
+
+
+
 

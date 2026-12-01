@@ -5,7 +5,12 @@ const { generarVentas } = require('./generador');
 const { clientesRecurrentesSet, comprasPorCliente } =
   require("./optimizadas");
 
+  const { performance } = require("node:perf_hooks");
+
 const { mejorSemana } = require("./optimizadas");
+
+const { parMasCercano } = require("./optimizadas");
+const catalogo = require("./catalogo");
 
 
 
@@ -135,6 +140,16 @@ verificarResultados(generarVentas(5000), "5.000 ventas generadas");
 
 // verificacion que las 2 funciones de mejor semana coincidan
 
+const ventasDiarias = [
+  320, 410, 280, 390, 510, 620, 700,
+  300, 290, 450, 480, 530, 610, 680,
+  350, 330, 420, 470, 560, 640, 710,
+  380, 360, 440, 500, 590, 650, 720,
+  400, 370
+];
+
+const k = 7;
+
 const resultadoBruto = mejorSemanaBruta(ventasDiarias, k);
 const resultadoOptimizado = mejorSemana(ventasDiarias, k);
 
@@ -151,3 +166,34 @@ if (
 }
 
 
+
+
+const diasAleatorios = Array.from(
+  { length: 100000 },
+  () => Math.floor(Math.random() * 1000)
+);
+
+const inicioBruta = performance.now();
+mejorSemanaBruta(diasAleatorios, k);
+const finBruta = performance.now();
+
+const inicioOptimizada = performance.now();
+mejorSemana(diasAleatorios, k);
+const finOptimizada = performance.now();
+
+console.log(
+  "Tiempo fuerza bruta:",
+  (finBruta - inicioBruta).toFixed(3),
+  "ms"
+);
+
+console.log(
+  "Tiempo optimizada:",
+  (finOptimizada - inicioOptimizada).toFixed(3),
+  "ms"
+);
+
+
+console.log("Presupuesto 100.000:", parMasCercano(catalogo, 100000));
+console.log("Presupuesto 140.000:", parMasCercano(catalogo, 140000));
+console.log("Presupuesto 40.000:", parMasCercano(catalogo, 40000));

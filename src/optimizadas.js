@@ -8,7 +8,8 @@ const ventas = require("./datos")
 module.exports = {
   clientesRecurrentesSet,
   comprasPorCliente,
-  mejorSemana
+  mejorSemana,
+  parMasCercano
 };
 
 // Funcion venta recurrente optimizada
@@ -199,3 +200,41 @@ function mejorSemana(dias, k) {
 
 
 console.log("Ventana deslizante:", mejorSemana(ventasDiarias, k));
+
+
+
+
+
+function parMasCercano(precios, presupuesto) {
+  // Ordenar una copia por precio, de menor a mayor
+  const ordenados = [...precios].sort((a, b) => a.precio - b.precio);
+
+  let izquierda = 0;
+  let derecha = ordenados.length - 1;
+
+  let mejorPar = null;
+  let mejorSuma = -Infinity;
+
+  while (izquierda < derecha) {
+    const suma = ordenados[izquierda].precio + ordenados[derecha].precio;
+
+    if (suma <= presupuesto) {
+      if (suma > mejorSuma) {
+        mejorSuma = suma;
+        mejorPar = {
+          producto1: ordenados[izquierda],
+          producto2: ordenados[derecha],
+          suma: suma
+        };
+      }
+
+      // La suma cabe; probamos una suma mayor
+      izquierda++;
+    } else {
+      // La suma excede el presupuesto; reducimos el precio mayor
+      derecha--;
+    }
+  }
+
+  return mejorPar;
+}
