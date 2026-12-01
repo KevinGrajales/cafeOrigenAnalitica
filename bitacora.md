@@ -598,6 +598,15 @@ n representa la cantidad de productos del catálogo.
 
 
 
+Ciere version 1.0.
+
+Se integró el reporte de consola con indicadores generales, ventas por ciudad, top de productos, clientes recurrentes, producto estrella por ciudad, combo de regalo, cliente único para cupón y mejor semana (sobre el arreglo diario de ejemplo). *src/reporte.js* acepta una cantidad opcional de ventas: sin argumento usa los datos del Día 1; con un entero positivo genera un lote sintético.
+
+Se documentaron las complejidades temporales y espaciales de las funciones y se registró el tiempo total observado del reporte con 10.000 y 100.000 ventas. También se actualizó el README con instrucciones de ejecución, preguntas respondidas y estructura del proyecto.
+
+Se usó Set para detectar recurrencia, Map para conteos y búsqueda de complementos, ventana deslizante para la mejor semana, ordenamiento más dos punteros para el par cercano al presupuesto y acumulación en una pasada para ventas por ciudad. Las verificaciones del proyecto terminaron sin errores; la fuerza bruta y la versión optimizada de mejor semana coincidieron en el resultado esperado.
+
+
 
 
 

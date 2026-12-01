@@ -159,3 +159,62 @@ Se solicitará a un compañero que revise este informe, especialmente:
 
 
 
+# Rendimiento del motor de analítica — cierre v1.0
+
+
+## Método
+
+Se ejecutó el reporte completo con Node.js usando el lote de ejemplo y lotes sintéticos de 10.000 y 100.000 ventas. Las mediciones de tiempo total se tomaron con `/usr/bin/time` e incluyen el arranque de Node y la ejecución del reporte; no son microbenchmarks aislados. Se registraron en este entorno: 10.000 ventas, 1,46 s; 100.000 ventas, 3,92 s. Los tiempos pueden variar según equipo, versión de Node y carga del sistema. Los datos sintéticos son aleatorios.
+
+## Complejidades
+
+`n`: ventas; `c`: ciudades distintas; `p`: productos distintos; `u`: clientes distintos; `k`: tamaño de ventana; `m`: productos del catálogo.
+
+| Función | Temporal | Espacial adicional | Motivo |
+|---|---:|---:|---|
+| `valorVenta` | O(1) | O(1) | Multiplicación de cantidad por precio. |
+| `totalVendido`, `unidadesVendidas`, `ventaMayor` | O(n) | O(1) | Un recorrido y acumuladores/valor máximo. |
+| `ticketPromedioVentas` | O(n) | O(1) | Llama a sumas lineales; número constante de recorridos. |
+| `VentasCiudad`, `ventasPorCiudadM` | O(n) esperado | O(c) | Un recorrido y acumulado por ciudad. |
+| `unidadesPorProducto` | O(n) esperado | O(p) | Un acumulado por producto. |
+| `topProductosPorValor` | O(n + p log p) | O(p) | Acumula por producto y ordena los p resultados. |
+| `ventasDelDia` | O(n) | O(k) | Recorre ventas y conserva coincidencias. |
+| `clientesRecurrentes` (fuerza bruta) | O(n²) | O(u) | Ciclos anidados y búsqueda de duplicados en el resultado. |
+| `clientesRecurrentesSet` | O(n) esperado | O(u) | Dos conjuntos para vistos y recurrentes. |
+| `comprasPorCliente` | O(n) esperado | O(u) | Conteo mediante `Map`. |
+| `primerClienteUnico` | O(n) esperado | O(u) | Cuenta con `Map` y vuelve a recorrer para hallar el primero único. |
+| `productoEstrellaPorCiudad` | O(n) esperado | O(c·p) | Cuenta productos por ciudad y examina los acumulados. Con catálogo/ciudades acotados, el recorrido es lineal en la práctica. |
+| `ComboRegaloMap` | O(m) esperado | O(m) | Busca complementos con `Map`. |
+| `mejorSemanaBruta` | O((n-k+1)·k), O(nk) | O(1) | Recalcula cada ventana desde cero. |
+| `mejorSemana` | O(n) | O(1) | Ventana deslizante: resta el valor que sale y suma el que entra. |
+| `parMasCercano` | O(m log m) | O(m) | Ordena una copia y recorre con dos punteros. |
+| `totalCiudadCadena` | O(n) | O(n) | Crea arreglos intermedios con `map` y `filter`. |
+| `totalCiudadUnaPasada` | O(n) | O(1) | Normaliza y acumula en un solo recorrido. |
+
+Las operaciones de `Map` y `Set` se consideran O(1) esperado. En `productoEstrellaPorCiudad`, la notación más precisa es O(n + c·p); si c y p se mantienen acotados, se comporta como O(n).
+
+## Mediciones de reporte completo
+
+| Lote | Tiempo observado |
+|---:|---:|
+| 10.000 ventas | 1,46 s |
+| 100.000 ventas | 3,92 s |
+
+El crecimiento observado no debe interpretarse como una garantía: el generador es aleatorio y el tiempo incluye inicialización del proceso. Para comparar algoritmos individuales, usar la misma entrada y medir varias repeticiones, idealmente reportando mediana.
+
+## Verificación funcional
+
+`node src/verificar.js` terminó correctamente. Las tres implementaciones de clientes recurrentes coincidieron en los datos de ejemplo y en un lote generado de 5.000 ventas. La fuerza bruta y la ventana deslizante devolvieron el mismo resultado para el arreglo de septiembre: total 3.670, día inicial 24. La prueba observada de 100.000 valores aleatorios midió 14,653 ms para fuerza bruta y 3,494 ms para ventana deslizante; estos valores son una ejecución puntual, no una medición estable.
+
+## Estrategias aplicadas
+
+- `Set` evita buscar repetidamente clientes duplicados en un arreglo.
+- `Map` permite contar compras y localizar complementos por clave.
+- La ventana deslizante evita volver a sumar los mismos días en cada ventana.
+- Dos punteros reducen la búsqueda de pares tras ordenar una copia del catálogo.
+- Una pasada para total por ciudad evita arreglos intermedios.
+
+
+
+
+

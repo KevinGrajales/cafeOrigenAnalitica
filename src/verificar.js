@@ -121,6 +121,8 @@ function verificarVersiones(nombre, datos) {
 }
 
 
+// Comparacion de versiones de clientes recurrentes
+
 function verificarResultados(lote, nombre) {
   const original = clientesRecurrentes(lote).sort();
   const conSet = clientesRecurrentesSet(lote).sort();
@@ -166,7 +168,7 @@ if (
 }
 
 
-
+// Funcion dias aleatorios
 
 const diasAleatorios = Array.from(
   { length: 100000 },

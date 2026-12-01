@@ -9,7 +9,10 @@ module.exports = {
   clientesRecurrentesSet,
   comprasPorCliente,
   mejorSemana,
-  parMasCercano
+  parMasCercano,
+  ComboRegaloMap,
+  productoEstrellaPorCiudad,
+  primerClienteUnico
 };
 
 // Funcion venta recurrente optimizada
@@ -204,6 +207,7 @@ console.log("Ventana deslizante:", mejorSemana(ventasDiarias, k));
 
 
 
+// Funcion encontrar par mas cercano con presupuesto de 87.000
 
 function parMasCercano(precios, presupuesto) {
   // Ordenar una copia por precio, de menor a mayor
